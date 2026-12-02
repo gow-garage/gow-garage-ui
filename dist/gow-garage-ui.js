@@ -288,11 +288,12 @@ const ITENS_MENU = [
 ];
 const icone = (nome) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[nome]}</svg>`;
 const escapar = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const NOMES_EQUIPE = { pecas: "Peças", servicos: "Serviços", orcamentos: "Orçamentos", financeiro: "Financeiro" };
 function rotuloRole(u) {
   if (!u) return "";
-  if (u.role === "admin") return "Admin";
-  if (u.role === "grupo") return u.grupo ? `Grupo · ${u.grupo}` : "Grupo";
-  if (u.role === "convidado") return "Convidado";
+  if (u.role === "admin") return "Administrador";
+  if (u.role === "grupo") return u.grupo ? `Equipe · ${NOMES_EQUIPE[u.grupo] ?? u.grupo}` : "Equipe";
+  if (u.role === "convidado") return "Visitante";
   return u.role;
 }
 function iniciais(nome) {
@@ -474,7 +475,7 @@ class GowGarageShell extends HTMLElement {
         <nav part="menu" aria-label="Módulos do Gow Garage">
           <div class="rotulo">Oficina</div>
           ${itens}
-          <div class="rodape"><img src="${simboloNegativo}" alt="" />Gow Academy · Kubernetes</div>
+          <div class="rodape"><img src="${simboloNegativo}" alt="" />Gow Garage</div>
         </nav>
         <div class="fundo-menu"></div>
         <main part="conteudo"><slot></slot></main>

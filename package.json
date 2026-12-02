@@ -1,6 +1,6 @@
 {
   "name": "gow-garage-ui",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Lib de UI do Gow Garage (Gow Academy): <gow-garage-shell>, api() com JWT e CSS base da GOW.",
   "license": "MIT",
   "type": "module",
