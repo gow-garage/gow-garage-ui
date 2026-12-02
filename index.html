@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gow Garage UI — demo</title>
+  </head>
+  <body>
+    <!-- Página de DEMONSTRAÇÃO da lib (npm run dev). Gera um token FAKE (sem assinatura válida). -->
+    <gow-garage-shell modulo="pecas" titulo="Demo da lib">
+      <h1 class="gg-titulo">Estoque de peças</h1>
+
+      <div class="gg-alerta">
+        Página de demonstração: o token abaixo é <strong>falso</strong> (gerado no navegador, sem assinatura).
+        Só serve para ver o shell — nenhuma API aceitaria.
+      </div>
+
+      <div class="gg-barra">
+        <label class="gg-rotulo" for="perfil">Simular usuário:</label>
+        <select id="perfil" class="gg-input" style="max-width: 260px">
+          <option value="grupo1">grupo1 — Grupo · pecas</option>
+          <option value="admin">admin — Admin</option>
+          <option value="convidado">convidado — Convidado</option>
+        </select>
+        <span class="gg-espaco"></span>
+        <button id="expirar" class="gg-btn gg-btn-secundario gg-btn-pequeno" type="button">Simular token expirado</button>
+      </div>
+
+      <div class="gg-grid" style="margin-bottom: 20px">
+        <div class="gg-card gg-card-destaque">
+          <div class="gg-texto-suave">Peças cadastradas</div>
+          <div class="gg-numero">128</div>
+        </div>
+        <div class="gg-card gg-card-destaque">
+          <div class="gg-texto-suave">Abaixo do mínimo</div>
+          <div class="gg-numero">7</div>
+        </div>
+        <div class="gg-card gg-card-escuro">
+          <h3>Valor em estoque</h3>
+          <div class="gg-numero gg-dinheiro">R$ 48.230,90</div>
+        </div>
+      </div>
+
+      <div class="gg-tabela-rolagem" style="margin-bottom: 20px">
+        <table class="gg-tabela">
+          <thead>
+            <tr><th>Código</th><th>Nome</th><th>Marca</th><th class="gg-num">Qtd</th><th class="gg-num">Preço</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>FLT-OLEO-01</td><td>Filtro de óleo</td><td>Tecfil</td><td class="gg-num">42</td><td class="gg-num">R$ 38,90</td><td><span class="gg-badge gg-badge-ok">ok</span></td></tr>
+            <tr><td>PST-FREIO-02</td><td>Pastilha de freio dianteira</td><td>Cobreq</td><td class="gg-num">3</td><td class="gg-num">R$ 129,00</td><td><span class="gg-badge gg-badge-alerta">baixo</span></td></tr>
+            <tr><td>VEL-IGN-04</td><td>Vela de ignição</td><td>NGK</td><td class="gg-num">0</td><td class="gg-num">R$ 24,50</td><td><span class="gg-badge gg-badge-erro">sem estoque</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="gg-card" style="margin-bottom: 20px">
+        <h3>Badges de status</h3>
+        <div class="gg-barra">
+          <span class="gg-badge gg-badge-rascunho">rascunho</span>
+          <span class="gg-badge gg-badge-aprovado">aprovado</span>
+          <span class="gg-badge gg-badge-em_execucao">em execução</span>
+          <span class="gg-badge gg-badge-pronto">pronto</span>
+          <span class="gg-badge gg-badge-entregue">entregue</span>
+          <span class="gg-badge gg-badge-recusado">recusado</span>
+          <span class="gg-badge gg-badge-pendente">pendente</span>
+          <span class="gg-badge gg-badge-pago">pago</span>
+          <span class="gg-badge gg-badge-vencido">vencido</span>
+        </div>
+      </div>
+
+      <form class="gg-card gg-form" onsubmit="event.preventDefault()">
+        <h3 class="gg-largo">Nova peça</h3>
+        <div class="gg-campo"><label for="codigo">Código</label><input id="codigo" placeholder="FLT-OLEO-01" /></div>
+        <div class="gg-campo"><label for="nome">Nome</label><input id="nome" placeholder="Filtro de óleo" /></div>
+        <div class="gg-campo"><label for="cat">Categoria</label><select id="cat"><option>Motor</option><option>Freios</option></select></div>
+        <div class="gg-campo gg-invalido"><label for="preco">Preço de venda</label><input id="preco" value="-1" /><small>O preço precisa ser maior que zero.</small></div>
+        <div class="gg-acoes">
+          <button class="gg-btn gg-btn-secundario" type="reset">Limpar</button>
+          <button class="gg-btn gg-btn-primario" type="submit">Salvar</button>
+        </div>
+      </form>
+
+      <p class="gg-texto-suave" id="info-base"></p>
+    </gow-garage-shell>
+
+    <script type="module" src="/demo/demo.js"></script>
+  </body>
+</html>

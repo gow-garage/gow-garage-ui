@@ -1,0 +1,5 @@
+node_modules/
+# dist/ NÃO é ignorado: é versionado (instalação via github:<owner>/gow-garage-ui#vX.Y.Z)
+*.log
+.vscode/
+.idea/

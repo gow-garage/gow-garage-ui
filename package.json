@@ -1,0 +1,32 @@
+{
+  "name": "gow-garage-ui",
+  "version": "1.0.0",
+  "description": "Lib de UI do Gow Garage (Gow Academy): <gow-garage-shell>, api() com JWT e CSS base da GOW.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/gow-garage-ui.js",
+  "module": "./dist/gow-garage-ui.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/gow-garage-ui.js",
+      "default": "./dist/gow-garage-ui.js"
+    },
+    "./estilo.css": "./dist/estilo.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0"
+  }
+}

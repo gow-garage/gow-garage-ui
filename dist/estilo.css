@@ -1,0 +1,164 @@
+/* =============================================================================
+   Gow Garage UI — estilo base (identidade GOW)
+   Cores: amarelo #F8D208, preto #231F20, branco. Títulos Rajdhani, texto Raleway.
+   Tudo prefixado com "gg-" para não brigar com o CSS de vocês.
+   ========================================================================== */
+:root {
+  --gg-amarelo: #F8D208;
+  --gg-amarelo-escuro: #D9B600;
+  --gg-amarelo-claro: #FEF6C7;
+  --gg-preto: #231F20;
+  --gg-preto-puro: #000000;
+  --gg-branco: #FFFFFF;
+  --gg-fundo: #F4F4F4;
+  --gg-borda: #D9D9D9;
+  --gg-texto: #333333;
+  --gg-texto-suave: #6B6B6B;
+  /* cores de STATUS (funcionais, não são cor de marca) */
+  --gg-ok: #1E8E4E;
+  --gg-ok-claro: #DFF3E7;
+  --gg-erro: #C62828;
+  --gg-erro-claro: #FBE3E3;
+  --gg-alerta: #B26A00;
+  --gg-alerta-claro: #FFF0D6;
+  --gg-fonte-titulo: 'Rajdhani', Arial, sans-serif;
+  --gg-fonte-texto: 'Raleway', Arial, sans-serif;
+  --gg-raio: 10px;
+  --gg-sombra: 0 1px 2px rgba(0, 0, 0, .06), 0 4px 16px rgba(0, 0, 0, .06);
+}
+
+body {
+  margin: 0;
+  font-family: var(--gg-fonte-texto);
+  color: var(--gg-texto);
+  background: var(--gg-fundo);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Tipografia ---------- */
+.gg-titulo, .gg-subtitulo { font-family: var(--gg-fonte-titulo); color: var(--gg-preto); margin: 0 0 16px; }
+.gg-titulo {
+  font-weight: 700; font-size: clamp(24px, 3.2vw, 32px); text-transform: uppercase; letter-spacing: .03em;
+  display: flex; align-items: center; gap: 12px;
+}
+.gg-titulo::before { content: ''; width: 14px; height: 14px; background: var(--gg-amarelo); flex: none; }
+.gg-subtitulo { font-weight: 600; font-size: 20px; }
+.gg-texto-suave { color: var(--gg-texto-suave); }
+.gg-dinheiro { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---------- Layout ---------- */
+.gg-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 20px; }
+.gg-barra > .gg-espaco { flex: 1; }
+.gg-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.gg-pilha > * + * { margin-top: 16px; }
+
+/* ---------- Card ---------- */
+.gg-card {
+  background: var(--gg-branco); border: 1px solid var(--gg-borda); border-radius: var(--gg-raio);
+  padding: 20px; box-shadow: var(--gg-sombra);
+}
+.gg-card > h2, .gg-card > h3, .gg-card-titulo {
+  font-family: var(--gg-fonte-titulo); font-weight: 700; font-size: 19px; color: var(--gg-preto);
+  margin: 0 0 12px; text-transform: uppercase; letter-spacing: .03em;
+}
+.gg-card-destaque { border-top: 4px solid var(--gg-amarelo); }
+.gg-card-escuro { background: var(--gg-preto); color: #fff; border-color: var(--gg-preto); }
+.gg-card-escuro > h2, .gg-card-escuro > h3, .gg-card-escuro .gg-card-titulo { color: var(--gg-amarelo); }
+.gg-numero { font-family: var(--gg-fonte-titulo); font-weight: 700; font-size: 34px; line-height: 1.1; }
+
+/* ---------- Botões ---------- */
+.gg-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 40px; padding: 8px 18px;
+  font-family: var(--gg-fonte-titulo); font-weight: 700; font-size: 16px; letter-spacing: .04em; text-transform: uppercase;
+  border-radius: 8px; border: 2px solid var(--gg-preto);
+  background: var(--gg-preto); color: var(--gg-branco);
+  cursor: pointer; text-decoration: none; transition: background .15s, color .15s, border-color .15s;
+}
+.gg-btn:hover { background: #000; }
+.gg-btn:focus-visible { outline: 3px solid var(--gg-amarelo); outline-offset: 2px; }
+.gg-btn:disabled { opacity: .5; cursor: not-allowed; }
+.gg-btn-primario { background: var(--gg-amarelo); border-color: var(--gg-amarelo); color: var(--gg-preto-puro); }
+.gg-btn-primario:hover { background: var(--gg-amarelo-escuro); border-color: var(--gg-amarelo-escuro); }
+.gg-btn-secundario { background: transparent; color: var(--gg-preto); }
+.gg-btn-secundario:hover { background: var(--gg-preto); color: #fff; }
+.gg-btn-perigo { background: var(--gg-erro); border-color: var(--gg-erro); }
+.gg-btn-perigo:hover { background: #9f1f1f; }
+.gg-btn-pequeno { min-height: 32px; padding: 4px 12px; font-size: 14px; }
+
+/* ---------- Formulário ---------- */
+.gg-form { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.gg-form .gg-largo, .gg-form .gg-acoes { grid-column: 1 / -1; }
+.gg-acoes { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.gg-campo { display: flex; flex-direction: column; gap: 6px; }
+.gg-campo > label, .gg-rotulo { font-weight: 600; font-size: 14px; color: var(--gg-preto); }
+.gg-input, .gg-campo input, .gg-campo select, .gg-campo textarea {
+  font: inherit; font-size: 16px; /* 16px evita zoom no iPhone */
+  padding: 10px 12px; border: 1px solid var(--gg-borda); border-radius: 8px;
+  background: var(--gg-branco); color: var(--gg-texto); width: 100%; box-sizing: border-box;
+}
+.gg-input:focus, .gg-campo input:focus, .gg-campo select:focus, .gg-campo textarea:focus {
+  outline: none; border-color: var(--gg-preto); box-shadow: 0 0 0 3px rgba(248, 210, 8, .55);
+}
+.gg-campo small { color: var(--gg-texto-suave); font-size: 13px; }
+.gg-campo.gg-invalido input, .gg-campo.gg-invalido select { border-color: var(--gg-erro); }
+.gg-campo.gg-invalido small { color: var(--gg-erro); }
+
+/* ---------- Tabela ---------- */
+.gg-tabela-rolagem { overflow-x: auto; border: 1px solid var(--gg-borda); border-radius: var(--gg-raio); background: #fff; }
+.gg-tabela { width: 100%; border-collapse: collapse; font-size: 15px; background: #fff; }
+.gg-tabela th {
+  background: var(--gg-amarelo); color: var(--gg-preto-puro); text-align: left;
+  font-family: var(--gg-fonte-titulo); font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: .04em;
+  padding: 10px 14px; white-space: nowrap;
+}
+.gg-tabela td { padding: 10px 14px; border-top: 1px solid var(--gg-borda); vertical-align: middle; }
+.gg-tabela tbody tr:nth-child(even) td { background: #FAFAFA; }
+.gg-tabela tbody tr:hover td { background: var(--gg-amarelo-claro); }
+.gg-tabela .gg-num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------- Badge de status ---------- */
+.gg-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .05em; white-space: nowrap;
+  background: #ECECEC; color: var(--gg-preto); border: 1px solid transparent;
+}
+.gg-badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+/* orçamentos/OS */
+.gg-badge-rascunho { background: #ECECEC; color: #555; }
+.gg-badge-aprovado { background: var(--gg-preto); color: var(--gg-amarelo); }
+.gg-badge-em_execucao { background: var(--gg-amarelo); color: #000; }
+.gg-badge-pronto { background: var(--gg-ok-claro); color: var(--gg-ok); }
+.gg-badge-entregue { background: #fff; color: var(--gg-preto); border-color: var(--gg-borda); }
+.gg-badge-recusado { background: var(--gg-erro-claro); color: var(--gg-erro); }
+/* financeiro */
+.gg-badge-pendente { background: var(--gg-alerta-claro); color: var(--gg-alerta); }
+.gg-badge-pago { background: var(--gg-ok-claro); color: var(--gg-ok); }
+.gg-badge-vencido { background: var(--gg-erro-claro); color: var(--gg-erro); }
+/* genéricos */
+.gg-badge-ok { background: var(--gg-ok-claro); color: var(--gg-ok); }
+.gg-badge-erro { background: var(--gg-erro-claro); color: var(--gg-erro); }
+.gg-badge-alerta { background: var(--gg-alerta-claro); color: var(--gg-alerta); }
+
+/* ---------- Alertas / vazio / carregando ---------- */
+.gg-alerta {
+  padding: 12px 16px; border-radius: 8px; border-left: 4px solid var(--gg-amarelo);
+  background: var(--gg-amarelo-claro); color: var(--gg-preto); margin-bottom: 16px;
+}
+.gg-alerta-erro { border-left-color: var(--gg-erro); background: var(--gg-erro-claro); color: #7a1515; }
+.gg-alerta-ok { border-left-color: var(--gg-ok); background: var(--gg-ok-claro); color: #145c33; }
+.gg-vazio { text-align: center; padding: 40px 16px; color: var(--gg-texto-suave); }
+.gg-carregando {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 3px solid var(--gg-borda); border-top-color: var(--gg-amarelo);
+  animation: gg-girar .8s linear infinite; margin: 24px auto;
+}
+@keyframes gg-girar { to { transform: rotate(360deg); } }
+
+@media (max-width: 600px) {
+  .gg-card { padding: 16px; }
+  .gg-tabela { font-size: 14px; }
+  .gg-tabela th, .gg-tabela td { padding: 8px 10px; }
+  .gg-acoes .gg-btn { flex: 1; }
+}
